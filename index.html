@@ -56,12 +56,12 @@ section,.hero{scroll-margin-top:85px}
     btn.appendChild(im);btn.addEventListener('click',()=>{const box=document.getElementById('lightbox');box.querySelector('img').src=im.src;box.classList.add('show')});gallery.appendChild(btn);
   }
   const months=document.getElementById('months'),body=document.getElementById('schedule-body');
-  const items=[['2026年11月','calendar-2026-11.jpg'],['2026年12月','calendar-2026-12.jpg'],['2027年1月','calendar-2027-01.jpg']];
+  const items=[['2026年12月','calendar-2026-12.jpg'],['2027年1月','calendar-2027-01.jpg'],['2027年2月',null]];
   function showMonth(i){
     months.querySelectorAll('button').forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-pressed',String(n===i))});
     body.replaceChildren();
-    if(items[i][1]){const img=document.createElement('img');img.src=items[i][1]+'?v=20261116';img.alt=items[i][0]+'の出勤予定';img.className='schedule-img';img.loading='lazy';img.tabIndex=0;img.title='タップで拡大';const enlarge=()=>{const box=document.getElementById('lightbox');box.querySelector('img').src=img.src;box.classList.add('show')};img.addEventListener('click',enlarge);img.addEventListener('keydown',e=>{if(e.key==='Enter')enlarge()});body.appendChild(img)}
-    else {const msg=document.createElement('p');msg.className='muted';msg.textContent='出勤予定は準備中です♡';body.appendChild(msg)}
+    if(items[i][1]){const img=document.createElement('img');img.src=items[i][1]+'?v=20261130';img.alt=items[i][0]+'の出勤予定';img.className='schedule-img';img.loading='lazy';img.tabIndex=0;img.title='タップで拡大';const enlarge=()=>{const box=document.getElementById('lightbox');box.querySelector('img').src=img.src;box.classList.add('show')};img.addEventListener('click',enlarge);img.addEventListener('keydown',e=>{if(e.key==='Enter')enlarge()});body.appendChild(img)}
+    else {const msg=document.createElement('p');msg.className='muted';msg.textContent='2027年2月の出勤予定はただいま調整中です🦋 決まり次第こちらでお知らせします♡';body.appendChild(msg)}
   }
   items.forEach(([name],i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.addEventListener('click',()=>showMonth(i));months.appendChild(b)});showMonth(0);
   const lightbox=document.getElementById('lightbox');lightbox.querySelector('button').addEventListener('click',()=>lightbox.classList.remove('show'));
